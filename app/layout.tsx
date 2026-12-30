@@ -1,16 +1,23 @@
-import type { Metadata } from "next";
-import { Inter, Roboto_Slab } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Inter, Manrope } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400", "700"],
+  variable: "--font-inter",
 });
 
-const robotoSlab = Roboto_Slab({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-heading",
+  weight: "700",
+  variable: "--font-manrope",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-dm-mono",
 });
 
 const siteUrl = "https://www.michaeljcardillo.com";
@@ -55,6 +62,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0a1119",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -79,8 +91,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${robotoSlab.variable} antialiased`}>
-      <body className="min-h-screen flex flex-col">
+    <html
+      lang="en"
+      className={`${inter.variable} ${manrope.variable} ${dmMono.variable}`}
+    >
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
